@@ -1,0 +1,22 @@
+test_alternation_and_invalid_atomicity (test_game.GameTests) ... ok
+test_area (test_game.GameTests) ... ok
+test_bad_saves_preserve_current (test_game.GameTests) ... ok
+test_capture (test_game.GameTests) ... ok
+test_capture_before_suicide (test_game.GameTests) ... ok
+test_client_commands (test_game.GameTests) ... ok
+test_dead_resume (test_game.GameTests) ... ok
+test_draw (test_game.GameTests) ... ok
+test_four_directions_and_overline (test_game.GameTests) ... ok
+test_ko (test_game.GameTests) ... ok
+test_no_legal_moves (test_game.GameTests) ... ok
+test_pass_score_agreement (test_game.GameTests) ... ok
+test_real_cli (test_game.GameTests) ... ok
+test_resign_undo_limit (test_game.GameTests) ... ok
+test_sizes (test_game.GameTests) ... ok
+test_storage_all_phases_and_history (test_game.GameTests) ... ok
+test_suicide (test_game.GameTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.071s
+
+OK
