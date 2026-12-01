@@ -17,6 +17,6 @@ test_storage_all_phases_and_history (test_game.GameTests) ... ok
 test_suicide (test_game.GameTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.071s
+Ran 17 tests in 0.072s
 
 OK

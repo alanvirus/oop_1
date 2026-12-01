@@ -59,6 +59,7 @@ class GameTests(unittest.TestCase):
         for r,c in ((2,2),(1,3),(3,3),(2,4)):b[r*8+c]=2
         p=Position(tuple(b));q=GoRules().place(p,2*8+3,8,[p])
         with self.assertRaises(GameError):GoRules().place(q,2*8+2,8,[p,q])
+        self.assertEqual(GoRules().place(p,2*8+3,8,[p,replace(q,phase='scoring')]),q)
 
     def test_pass_score_agreement(self):
         g=Game('go',8);g.act('pass');self.assertEqual(g.position.phase,'playing')

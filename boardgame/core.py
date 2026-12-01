@@ -77,7 +77,7 @@ class GoRules(Rules):
             board[j] = 0
         if not Board.group(board, index, size)[1]:
             raise GameError('禁入点：落子后己方棋块无气')
-        if tuple(board) in {old.board for old in history}:
+        if tuple(board) in {old.board for old in history if old.phase == 'playing'}:
             raise GameError('劫争：落子不得重复历史棋盘')
         counts = list(p.captured)
         counts[p.turn-1] += len(captured)
