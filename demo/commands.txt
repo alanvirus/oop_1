@@ -1,0 +1,38 @@
+new gomoku 7
+new gomoku 8
+hints off
+place 1 1
+place 1 1
+place 2 1
+undo
+place 2 1
+save demo/五子棋.json
+restart
+load demo/五子棋.json
+place 1 2
+place 2 2
+place 1 3
+place 2 3
+place 1 4
+place 2 4
+place 1 5
+place 3 3
+new go 8
+place 1 2
+place 1 1
+place 2 1
+place 1 1
+save demo/围棋.json
+pass
+pass
+resume
+place 5 5
+pass
+pass
+dead 5 5
+agree
+agree
+new go 8
+resign
+hints on
+quit

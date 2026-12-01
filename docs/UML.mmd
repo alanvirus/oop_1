@@ -1,0 +1,15 @@
+classDiagram
+Client --> Game
+Client --> JsonStore
+Client --> ViewBuilder
+Game --> Rules
+Game --> RuleFactory
+Game *-- Position
+Rules <|-- GoRules
+Rules <|-- GomokuRules
+RuleFactory --> Rules
+ViewBuilder --> ConsoleView
+ConsoleView *-- Header
+ConsoleView *-- BoardView
+ConsoleView *-- Hints
+JsonStore --> Game : replay

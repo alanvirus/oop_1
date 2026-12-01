@@ -45,4 +45,8 @@ https://www.usgo-archive.org/files/pdf/completerules.pdf
 - tests/：17个测试方法，覆盖多种子场景。
 - .git/：本地真实提交记录；打包附Git bundle以便迁移。
 
-远端仓库与清华网盘尚未指定，因此未上传。取得实际链接后填写 `docs/提交链接.txt` 及设计文档首页，再交网络学堂。第二阶段扩展要求未提供，本包仅实现第一阶段。可选GUI尚未实现。
+按本次安排，远端GitHub与清华网盘由本人后续上传，当前只保留本地仓库。取得实际链接后填写 `docs/提交链接.txt` 及设计文档首页，再交网络学堂。第二阶段扩展要求未提供，本包仅实现第一阶段。可选GUI尚未实现。
+
+## 保留提交历史迁移
+
+优先直接在本目录（含隐藏的.git目录）添加远端并push。压缩包中也提供`repository.bundle`，可用 `git clone repository.bundle boardgame` 恢复全部提交；不要只把源码复制到一个全新仓库，否则会丢失历史。
