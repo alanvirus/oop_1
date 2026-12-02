@@ -1,3 +1,2 @@
-代码仓库链接：本人后续上传GitHub后填写
-清华网盘视频链接：本人后续上传后填写
-提交网络学堂前同时更新设计文档首页。
+代码仓库链接：https://github.com/alanvirus/oop_1
+清华网盘视频链接：https://cloud.tsinghua.edu.cn/f/e5cbb9b03b8b430e903f/
