@@ -44,7 +44,6 @@ class ReversiTest(unittest.TestCase):
         b[0], b[2] = 0, 1
         b[3:32] = [1]*29
         b[8], b[9] = 2, 2
-        b[3], b[4] = 1, 1
         q = ReversiRules().place(Position(tuple(b)), 0, 8, [])
         self.assertEqual(q.phase, 'finished')
         self.assertIn('平局', q.result)
