@@ -1,4 +1,5 @@
 """与输入输出无关的规则策略、游戏会话和不可变快照。"""
+from uuid import uuid4
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, replace
 
@@ -185,6 +186,7 @@ class Game:
     def __init__(self, kind, size, factory=None):
         if type(size) is not int or not 8 <= size <= 19:
             raise GameError('棋盘大小必须是8至19的整数')
+        self.uid = uuid4().hex
         self.kind, self.size = kind, size
         self.rules = (factory or RuleFactory()).get(kind)
         self.history = [self.rules.initial(size)]
