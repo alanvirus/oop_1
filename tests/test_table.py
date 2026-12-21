@@ -97,3 +97,15 @@ class TableTests(unittest.TestCase):
         self.assertEqual(sum(bool(x) for x in c.replay.frame.position.board), 5)
         c.replay.seek(62)
         self.assertEqual(c.replay.frame.position.result, '白方胜（黑19，白45）')
+
+    def test_auto_scoring_resume(self):
+        from unittest.mock import patch
+        c = self.client
+        c.new('go', 8)
+        with patch.object(c.game, '_neither_can_play', return_value=True):
+            c.act('place', 2, 1)
+        self.assertEqual(c.game.position.phase, 'scoring')
+        c.act('dead', 2, 1)
+        c.act('resume')
+        self.assertEqual(c.game.position.board[8], 1)
+        self.assertEqual(c.game.position.turn, 2)

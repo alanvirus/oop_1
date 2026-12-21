@@ -227,9 +227,11 @@ class Game:
                     result = f'{"黑方胜" if black > white else "白方胜" if white > black else "平局"}（黑{black:g}，白{white:g}）'
                     q = replace(q, phase='finished', result=result)
             elif command == 'resume' and not args:
-                # 回到连续虚着之前的完整棋盘，撤销所有死子标记。
-                base = next(x for x in reversed(self.history) if x.phase == 'playing' and x.passes == 0)
-                q = replace(base, phase='playing', passes=0, approvals=0)
+                # 找到本轮数子的第一帧，保留触发自动数子的最后一手。
+                start = len(self.history)-1
+                while start and self.history[start-1].phase == 'scoring':
+                    start -= 1
+                q = replace(self.history[start], phase='playing', passes=0, approvals=0)
             else:
                 raise GameError('数子阶段：dead 行 列、agree 或 resume')
         elif command == 'place' and len(args) == 2:

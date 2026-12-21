@@ -26,12 +26,13 @@ test_files_and_replay (test_rooms.RoomTests) ... ok
 test_sync (test_rooms.RoomTests) ... ok
 test_accounts (test_table.TableTests) ... ok
 test_ai_cli (test_table.TableTests) ... ok
+test_auto_scoring_resume (test_table.TableTests) ... ok
 test_logout_protects_result (test_table.TableTests) ... ok
 test_recorded_match (test_table.TableTests) ... ok
 test_replay_undo (test_table.TableTests) ... ok
 test_v1 (test_table.TableTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 2.096s
+Ran 33 tests in 2.258s
 
 OK
