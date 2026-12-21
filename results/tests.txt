@@ -15,8 +15,23 @@ test_resign_undo_limit (test_game.GameTests) ... ok
 test_sizes (test_game.GameTests) ... ok
 test_storage_all_phases_and_history (test_game.GameTests) ... ok
 test_suicide (test_game.GameTests) ... ok
+test_full_games (test_players.PlayerTests) ... ok
+test_human_and_limits (test_players.PlayerTests) ... ok
+test_win_block (test_players.PlayerTests) ... ok
+test_draw (test_reversi.ReversiTest) ... ok
+test_eight_rays (test_reversi.ReversiTest) ... ok
+test_opening (test_reversi.ReversiTest) ... ok
+test_skip_and_end (test_reversi.ReversiTest) ... ok
+test_files_and_replay (test_rooms.RoomTests) ... ok
+test_sync (test_rooms.RoomTests) ... ok
+test_accounts (test_table.TableTests) ... ok
+test_ai_cli (test_table.TableTests) ... ok
+test_logout_protects_result (test_table.TableTests) ... ok
+test_recorded_match (test_table.TableTests) ... ok
+test_replay_undo (test_table.TableTests) ... ok
+test_v1 (test_table.TableTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.072s
+Ran 32 tests in 2.096s
 
 OK

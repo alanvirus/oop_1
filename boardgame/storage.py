@@ -14,6 +14,8 @@ class JsonStore:
                        actions=game.events, undos=game.undos,
                        seats=[[s.name, s.level] for s in seats])
         data = json.dumps(payload, ensure_ascii=False, indent=2)
+        if len(game.events) > 20000:
+            raise GameError('存档最多支持 20000 步')
         if len(data.encode('utf-8')) > 1_000_000:
             raise GameError('存档超过1MB限制')
         temporary = None

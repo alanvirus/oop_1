@@ -79,3 +79,21 @@ class TableTests(unittest.TestCase):
         c.execute('new reversi 8 ai1 ai2')
         self.assertTrue(c.game.position.result)
         self.assertIn('AI 2级', c.render())
+
+    def test_logout_protects_result(self):
+        c = self.client
+        c.account(1, '棋手', 'local-only', True)
+        c.new('gomoku', 8)
+        c.act('resign')
+        c.account(1)
+        with self.assertRaises(GameError):
+            c.act('undo')
+        self.assertEqual(self.db.stats('棋手'), (1,0))
+
+    def test_recorded_match(self):
+        c = self.client
+        c.load('demo/黑白棋.json', True)
+        c.replay.seek(3)
+        self.assertEqual(sum(bool(x) for x in c.replay.frame.position.board), 5)
+        c.replay.seek(62)
+        self.assertEqual(c.replay.frame.position.result, '白方胜（黑19，白45）')

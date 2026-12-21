@@ -64,6 +64,8 @@ class Table:
         g = self.game
         finished = bool(g.position.result)
         if command == 'undo':
+            if finished and any(s.name and s.name != u for s, u in zip(self.seats, self.users)):
+                raise GameError('请先恢复原账号，再撤销终局')
             g.undo()
         else:
             g.act(command, *args)

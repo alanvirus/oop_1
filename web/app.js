@@ -11,7 +11,10 @@ function notice(message,error=false) {
   text(modal.open?'msg':'notice',message);
 }
 async function send(cmd,data={},message='') {
-  if(busy) return;
+  if(busy) {
+    if(cmd!=='poll') notice('上一步正在处理，请稍后重试',true);
+    return;
+  }
   busy=true;
   try {
     const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -22,7 +25,7 @@ async function send(cmd,data={},message='') {
     if(reply.token) token=reply.token;
     state=reply;
     if(cmd!=='poll') modal.close();
-    if(['load','undo','step'].includes(cmd)) paused=true;
+    if(['load','undo'].includes(cmd)) paused=true;
     if(['new','restart'].includes(cmd)) paused=false;
     if(!state.replay || state.moves.length>=state.total) playing=false;
     draw();
@@ -94,6 +97,7 @@ function draw() {
   text('play',playing?'暂停':'播放');
   text('count',moves.length+' 步');
   text('log',moves.length?'':'暂无行棋记录');
+  $('log').scrollTop=0;
   moves.forEach(([verb,r,c],i)=>{
     const line=document.createElement('div');
     line.className='line';
