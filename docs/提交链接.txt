@@ -1,2 +1,5 @@
-代码仓库链接：https://github.com/alanvirus/oop_1
-清华网盘视频链接：https://cloud.tsinghua.edu.cn/f/e5cbb9b03b8b430e903f/
+第二阶段仅在本地完成，尚未发布。
+代码计划使用 https://github.com/alanvirus/oop_1/tree/stage2
+待确认后将本地 stage2 分支推送到 origin，再核对仓库地址和助教访问权限。
+视频位于 demo/演示视频.mp4，时长 2 分 43 秒，上传清华网盘后填写新分享链接。
+更新本文件和 docs/设计文档.docx 首页，删除待上传说明。

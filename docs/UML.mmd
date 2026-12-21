@@ -1,15 +1,25 @@
 classDiagram
-Client --> Game
-Client --> JsonStore
+Client --|> Table
+Room *-- Table
 Client --> ViewBuilder
-Game --> Rules
-Game --> RuleFactory
-Game *-- Position
-Rules <|-- GoRules
-Rules <|-- GomokuRules
-RuleFactory --> Rules
 ViewBuilder --> ConsoleView
 ConsoleView *-- Header
 ConsoleView *-- BoardView
 ConsoleView *-- Hints
-JsonStore --> Game : replay
+Lobby *-- Room
+Table *-- "2" Seat
+Table --> Accounts
+Table --> JsonStore
+Table --> Replay
+Table --> RuleFactory
+Table --> Game
+Replay --> Game
+JsonStore --> Game
+RuleFactory --> Rules
+Game *-- "1..*" Position
+Game --> Rules
+GoRules --|> Rules
+GomokuRules --|> Rules
+ReversiRules --|> Rules
+Node *-- "0..*" Node
+Seat ..> Node : search
