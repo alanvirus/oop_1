@@ -38,12 +38,24 @@ class Board:
         return group, liberties
 
 class Rules(ABC):
+    def initial(self, size):
+        return Position((0,) * (size * size))
+
+    def legal(self, p, size, history):
+        for i, stone in enumerate(p.board):
+            if not stone:
+                try:
+                    self.place(p, i, size, history)
+                    yield i
+                except GameError:
+                    continue
+
     @abstractmethod
     def place(self, position, index, size, history):
         """返回新状态；失败不得修改旧状态。"""
 
     def pass_turn(self, position):
-        raise GameError('五子棋不允许虚着')
+        raise GameError('只有围棋允许主动虚着')
 
 class GomokuRules(Rules):
     def place(self, p, index, size, history):
@@ -108,13 +120,64 @@ class GoRules(Rules):
                 scores[next(iter(borders))-1] += len(region)
         return tuple(scores)
 
+class ReversiRules(Rules):
+    """每条射线必须以己子收尾，不能跨行绕到另一侧。"""
+    def initial(self, size):
+        board = [0] * (size * size)
+        k = size // 2 - 1
+        for dr, dc in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            board[(k + dr) * size + k + dc] = 1 if dr != dc else 2
+        return Position(tuple(board))
+
+    @staticmethod
+    def flips(board, index, color, size):
+        if board[index]:
+            return []
+        result = []
+        row, col = divmod(index, size)
+        for dr, dc in ((1,0), (-1,0), (0,1), (0,-1), (1,1), (1,-1), (-1,1), (-1,-1)):
+            r, c = row + dr, col + dc
+            line = []
+            while 0 <= r < size and 0 <= c < size:
+                j = r * size + c
+                if board[j] != 3 - color:
+                    if board[j] == color:
+                        result.extend(line)
+                    break
+                line.append(j)
+                r, c = r + dr, c + dc
+        return result
+
+    def legal(self, p, size, history):
+        return (i for i, cell in enumerate(p.board)
+                if not cell and self.flips(p.board, i, p.turn, size))
+
+    def place(self, p, index, size, history):
+        flips = self.flips(p.board, index, p.turn, size)
+        if not flips:
+            raise GameError('黑白棋必须至少翻转一枚对方棋子')
+        board = list(p.board)
+        for cell in [index] + flips:
+            board[cell] = p.turn
+        q = replace(p, board=tuple(board), turn=3-p.turn, passes=0)
+        if next(self.legal(q, size, history), None) is not None:
+            return q
+        # 对手无棋可下时直接跳过，悔棋仍只需撤销本次落子。
+        skipped = replace(q, turn=p.turn, passes=1)
+        if next(self.legal(skipped, size, history), None) is not None:
+            return skipped
+        b, w = board.count(1), board.count(2)
+        winner = '黑方胜' if b > w else '白方胜' if w > b else '平局'
+        return replace(q, phase='finished', result=f'{winner}（黑{b}，白{w}）')
+
+
 class RuleFactory:
     def __init__(self):
-        self._rules = {'gomoku': GomokuRules(), 'go': GoRules()}
+        self._rules = {'gomoku': GomokuRules(), 'go': GoRules(), 'reversi': ReversiRules()}
 
     def get(self, kind):
         if kind not in self._rules:
-            raise GameError('游戏类型只能为 gomoku 或 go')
+            raise GameError('游戏类型只能为 gomoku、go 或 reversi')
         return self._rules[kind]
 
 class Game:
@@ -124,8 +187,10 @@ class Game:
             raise GameError('棋盘大小必须是8至19的整数')
         self.kind, self.size = kind, size
         self.rules = (factory or RuleFactory()).get(kind)
-        self.history = [Position((0,) * (size * size))]
+        self.history = [self.rules.initial(size)]
         self.actions = []
+        # 独立日志保留撤销前的画面，history 只存有效分支。
+        self.events = []
         self.undos = 0
         self.undo_limit = 3
 
@@ -178,6 +243,7 @@ class Game:
             raise GameError('命令或参数不合法')
         self.history.append(q)
         self.actions.append([command, *args])
+        self.events.append(self.actions[-1])
 
     def _neither_can_play(self, p):
         for color in (1, 2):
@@ -198,3 +264,4 @@ class Game:
         self.history.pop()
         self.actions.pop()
         self.undos += 1
+        self.events.append(['undo'])
